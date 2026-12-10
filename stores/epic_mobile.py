@@ -55,15 +55,16 @@ class Main(epic):
             
             for game in data['data']:
                 if game.get('type') == "freeGame":
-                    title = game.get('offers')[0].get('content').get('title') + f" for {platform}"
-                    image = game.get('offers')[0].get('content').get('media').get('card16x9')['imageSrc']
-                    wide_image = game.get('offers')[0].get('content').get('media').get('card3x4')['imageSrc']
-                    endDeal = game.get('offers')[0].get('content').get('purchase')[0].get('discount').get('discountEndDate')
-                    endDate = datetime.strptime(endDeal, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
+                    offer = game.get('offers')[0].get('content')
+                    title = offer.get('title') + f" for {platform}"
+                    image = offer.get('media').get('card16x9')['imageSrc']
+                    wide_image = offer.get('media').get('card3x4')['imageSrc']
+                    endDeal = (offer.get('purchase')[0]).get('discount', {}).get('discountEndDate')
+                    endDate = datetime.strptime(endDeal, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc) if endDeal else None
 
-                    parts = game.get('offers')[0].get('content').get('purchase')[0].get('purchasePayload')
+                    parts = offer.get('purchase')[0].get('purchasePayload')
                     checkout_slug = f"offers=1-{parts.get("sandboxId")}-{parts.get("offerId")}"
-                    product_url = game.get('offers')[0].get('content').get('mapping').get('slug')
+                    product_url = offer.get('mapping').get('slug')
                     game_url = self.url + product_url
 
                     game_data = GameDeal(
