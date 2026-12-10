@@ -95,8 +95,8 @@ class Main(Store):
                         offer = game['promotions']['promotionalOffers'][0]['promotionalOffers'][0]
                         startDate = datetime.strptime(offer['startDate'], "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
                         endDate = datetime.strptime(offer['endDate'], "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
-                        product_slug = game['offerMappings'][0]['pageSlug']
-                        checkout_slug = await self.get_checkout_offer(product_slug)
+                        product_slug = game['offerMappings'][0]['pageSlug'] if game['offerMappings'] else None
+                        checkout_slug = await self.get_checkout_offer(product_slug) if product_slug else None
                         game_data = GameDeal(
                             title=game_name,
                             url=game_url,

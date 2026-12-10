@@ -589,9 +589,10 @@ class Store:
             if game.active_deal and game.checkout_slug
         ]
 
-        self.checkout_url = template.format(
-            slugs = "&".join(offer_links)
-        )
+        if offer_links:
+            self.checkout_url = template.format(
+                slugs = "&".join(offer_links)
+            )
 
     #MARK: scheduler
     async def scheduler(self) -> Self:
