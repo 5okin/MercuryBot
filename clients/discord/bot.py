@@ -266,6 +266,7 @@ class MyClient(discord.AutoShardedClient):
                 "_total_deferred": f"{len(deferred_results['successful_servers'])}/{len(notification_results['failed_servers'])}",
                 "_notification_time": f"{end_time_notifications - start_time_notifications:.2f}s",
                 "_total_time": f"{end_time - start_time:.2f}s",
+                "_rate_limit_count": environment.take_discord_rate_limit_count(),
                 "_deferred_failed_server_ids": deferred_results["failed_servers"]
             }
         )

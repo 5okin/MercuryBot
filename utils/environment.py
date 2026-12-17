@@ -74,6 +74,25 @@ class CustomFormatter(logging.Formatter):
         return f"{log_color}{json_log}{self.RESET}" if DEBUG else json_log
 
 
+class DiscordRateLimitFilter(logging.Filter):
+    def __init__(self) -> None:
+        super().__init__()
+        self.count = 0
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        message = record.getMessage()
+        if message.startswith("We are being rate limited."):
+            self.count += 1
+            return False
+        if message.startswith("Global rate limit has been hit."):
+            return False
+        return True
+
+    def take_count(self) -> int:
+        count = self.count
+        self.count = 0
+        return count
+
 config = {
     'version':1,
     'disable_existing_loggers':False,
@@ -116,3 +135,9 @@ config = {
 }
 
 dictConfig(config)
+
+discord_rate_limit_filter = DiscordRateLimitFilter()
+logging.getLogger("discord.http").addFilter(discord_rate_limit_filter)
+
+def take_discord_rate_limit_count() -> int:
+    return discord_rate_limit_filter.take_count()
