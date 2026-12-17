@@ -226,31 +226,30 @@ class Main(Store):
             return self
 
         offer_end_dates = [deal.offer_until for deal in self.data if deal.offer_until is not None]
-        date = min(offer_end_dates)
+        if offer_end_dates:
+            date = min(offer_end_dates)
 
-        now = datetime.now(timezone.utc).replace(microsecond=0)
-        delta = date - now
+            now = datetime.now(timezone.utc).replace(microsecond=0)
+            delta = date - now
 
-        # Deal already live, wait before fetching
-        if delta.total_seconds() <= 1:
-            self.logger.info(f"{self.name}:: New deals live, waiting {self.new_deal_delay/60:.2f} minutes to fetch")
-            await asyncio.sleep(self.new_deal_delay)
-            return self
+            # Deal already live, wait before fetching
+            if delta.total_seconds() <= 1:
+                self.logger.info(f"{self.name}:: New deals live, waiting {self.new_deal_delay/60:.2f} minutes to fetch")
+                await asyncio.sleep(self.new_deal_delay)
+                return self
         
-        # Deal ends within 24h wait until it ends
-        elif delta.total_seconds() <= 86400:
-            self.logger.info(f"{self.name}:: Waiting for {delta.total_seconds()}", extra={
-                '_game_time': date,
-                '_datetime.now': now
-            })
+            # Deal ends within 24h wait until it ends
+            elif delta.total_seconds() <= 86400:
+                self.logger.info(f"{self.name}:: Waiting for {delta.total_seconds()}", extra={
+                    '_game_time': date,
+                    '_datetime.now': now
+                })
 
-            await asyncio.sleep(delta.total_seconds())
-            return await self.scheduler()
-
+                await asyncio.sleep(delta.total_seconds())
+                return await self.scheduler()
         # Regular scheduled check
-        else:
-            await asyncio.sleep(self.scheduler_time)
-            return self
+        await asyncio.sleep(self.scheduler_time)
+        return self
 
     async def set_images(self) -> None:
         self.image = await self.make_gif_image()
