@@ -70,8 +70,9 @@ class Main(Store):
             game_url = str(game['href'])
             img = game.select_one(".search_capsule img")
             game_image = str(img.get("src")) if img else None
+            price = int(game.select_one(".search_price_discount_combined").get("data-price-final"))
 
-            if not game_name or (not game_url) or (not game_image):
+            if not game_name or (not game_url) or (not game_image) or (price > 0):
                 continue
 
             app_id = game['data-ds-appid']
