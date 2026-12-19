@@ -1,0 +1,25 @@
+{
+    "github.copilot.chat.commitMessageGeneration.instructions": [
+        {
+            "text": "Follow this repository's history: write one-line messages in type(scope): description format."
+        },
+        {
+            "text": "Use established types: feat, fix, refactor, docs, chore, or perf. Use test or ci when they fit the change."
+        },
+        {
+            "text": "Write a concise, action-focused description in lowercase, with no ending period. Do not impose a character limit; preserve useful detail."
+        },
+        {
+            "text": "Use a scope, as nearly all existing commits do. Match the affected module or area, using existing names such as discord, store, epic, epic_mobile, steam, psplus, bluesky, main, logging, requirements, or README. Preserve established scope capitalization, including README."
+        },
+        {
+            "text": "Use an imperative verb and describe the actual change, avoiding vague wording. For related changes spanning areas, use a comma-separated scope as in the existing history."
+        },
+        {
+            "text": "Keep the commit message to one line by default; add a body or breaking-change footer only when essential to explain the change."
+        },
+        {
+            "text": "Examples matching this repository: fix(epic): handle empty offer end dates in deal processing; feat(discord): enable automatic sharding; docs(README): update notification filters section."
+        }
+    ]
+}
