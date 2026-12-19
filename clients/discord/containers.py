@@ -86,6 +86,7 @@ def settings_container(client, interaction, change_note=None, controls=()) -> di
 
     skip_low_quality = "✅" if server.get("skip_low_quality") else "❌"
     skip_dlc_for_paid = "✅" if server.get("skip_dlc_for_paid") else "❌"
+    compact_notifications = "✅" if server.get("compact_notifications") else "❌"
     selected_stores = str(server.get("notification_settings") or "")
     stores = "\n\n".join(
         f"{'✅' if store.id in selected_stores else '❌'} {store.service_name}"
@@ -102,6 +103,7 @@ def settings_container(client, interaction, change_note=None, controls=()) -> di
         f"**Notification role:** {role}\n\n"
         f"**Skip low quality games:** {skip_low_quality}\n"
         f"**Skip DLC for paid base games:** {skip_dlc_for_paid}\n"
+        f"**Compact notifications:** {compact_notifications}\n"
         f"### 🛎️ You'll receive notifications for the following stores 🛎️\n\n"
         f"{stores}\n\n-# {footer}"
     )

@@ -5,15 +5,16 @@ footer = ""
 ZWSP = "\u200B" # Zero Width Space
 
 #MARK: epic
-def epic(store, image_url: str | None = None, mobile=False) -> discord.Embed:
+def epic(store, image_url: str | None = None, mobile=False, compact: bool = False) -> discord.Embed:
     # zima = 0x16b8f3
     embed_var = discord.Embed(title="🕹️ Epic Free Games 🕹️", description="", color=0x00aff4)
     all_freenow = all_upnext = ''
 
-    if image_url:
-        embed_var.set_image(url=image_url)
+    image_url = image_url or "attachment://img.gif"
+    if compact:
+        embed_var.set_thumbnail(url=image_url)
     else:
-        embed_var.set_image(url="attachment://img.gif")
+        embed_var.set_image(url=image_url)
 
     now_end_date = game_details = ''
     for deal in store.data:
@@ -43,7 +44,7 @@ def epic(store, image_url: str | None = None, mobile=False) -> discord.Embed:
 
 
 # MARK: default
-def default(store, image_url: str | None = None, mobile=False) -> discord.Embed:
+def default(store, image_url: str | None = None, mobile=False, compact: bool = False) -> discord.Embed:
     DISCORD_MAX_FIELD_VALUE_CHARS = 1024
     NUM_OF_DEALS_USE_SINGLE_COLUMN = 5
     USE_SINGLE_COLUMN = len(store.data) <= NUM_OF_DEALS_USE_SINGLE_COLUMN
@@ -85,10 +86,12 @@ def default(store, image_url: str | None = None, mobile=False) -> discord.Embed:
     if hasattr(store, "checkout_url") and store.checkout_url:
         embed_var.add_field(name=f"{ZWSP}\n", value=f"[**Checkout with all games**]({store.checkout_url})", inline=True)
     
-    if image_url:
-        embed_var.set_image(url=image_url)
+    image_url = image_url or "attachment://img.gif"
+
+    if compact:
+        embed_var.set_thumbnail(url=image_url)
     else:
-        embed_var.set_image(url="attachment://img.gif")
+        embed_var.set_image(url=image_url)
 
     embed_var.set_footer(text=footer)
     return embed_var

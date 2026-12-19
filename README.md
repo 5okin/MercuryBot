@@ -74,12 +74,23 @@ Discord             |  X            |  Bluesky
    - **Set role:** Select an optional role to mention when notifications are sent.
    - **Set stores:** Choose which stores you want to receive notifications from.
    - **Skip low-quality games:** Optionally skip notifications for games considered low-quality.
+   - **Compact notifications:** Display game artwork as a small thumbnail instead of a large image.
 
 4. Save your settings and let MercuryBot handle the rest.
 
 <p align='center'>
     <image src="https://github.com/user-attachments/assets/367eb47c-469d-41ec-af77-e18c029ec5e5">
 <p>
+
+### Compact notifications
+
+Enable the **Compact notifications** toggle in `/settings` under **Set stores** to show artwork as a small thumbnail in the top-right corner. Turn it off to restore the full-size image.
+
+Regular notifications | Compact notifications
+:--------------------:|:--------------------:|
+![](https://github.com/user-attachments/assets/39d3112e-77e8-4ae5-ab5a-b85e49b870b6) | ![](https://github.com/user-attachments/assets/c637fb84-117e-43da-bebf-adb7f6a7e371)
+
+Clicking the thumbnail opens the full-size image. The `/deals` command continues to show the regular full-size image.
 
 ### Command Breakdown
 
@@ -129,7 +140,7 @@ Discord             |  X            |  Bluesky
   - The `Skip low-quality games` toggle allows you to choose whether to skip notifications for "low-quality" titles. Currently, this applies to Steam games marked with the **Profile Features Limited** tag.
   - The `Skip DLC for paid base games` toggle, like the name suggests, skips notifications for DLCs if the base game is paid
   <p align='center'>
-   <image src="https://github.com/user-attachments/assets/f728e714-9893-4853-b36e-7aed3095d860">
+   <image src="https://github.com/user-attachments/assets/089bf280-8204-4310-acc4-e724345a3176">
   <p>
 
 ## Project Structure
@@ -322,6 +333,7 @@ This database contains a document for each Discord server.
 | `server_name`           | Name of the server.                                                          |
 | `role`                  | Role ID to be mentioned in notifications.                                    |
 | `notification_settings` | Integer representing the notification preferences configured for the server. |
+| `compact_notifications` | Whether game notifications display artwork as a small thumbnail.              |
 
 The database also contains a document for social media accounts:
 

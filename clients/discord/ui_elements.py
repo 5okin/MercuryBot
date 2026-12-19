@@ -236,10 +236,11 @@ class Settings_buttons(SettingsBaseView):
 
             if permissions['has_all_permissions']:
                 notifications_str = str(server['notification_settings'] if server and server.get('notification_settings') else '')
+                compact = server.get('compact_notifications', False)
                 msg_send = False
                 for store in self.client.modules:
                     if store.id in notifications_str:
-                        payload = build_deal_payload(store, mobile=False)
+                        payload = build_deal_payload(store, mobile=False, compact=compact)
                         if payload:
                             msg_send = True
                             await channel.send(embed=payload["embed"], file=payload["file"])
@@ -386,7 +387,16 @@ class Store_Select(discord.ui.Select):
             client=client,
             interaction=getattr(old_view, "settings_interaction", None),
             before_selector=[
-                discord.ui.TextDisplay("### Notification filters\n**Skip low quality games** excludes offers flagged as low quality.\n**Skip DLC for paid games** excludes DLC when its base game is paid."),
+                discord.ui.TextDisplay("### Notification settings\n"
+                    "Show game artwork as a small thumbnail, instead of full image"
+                ),
+                discord.ui.ActionRow(CompactNotificationsToggleButton(server)),
+                discord.ui.Separator(),
+                discord.ui.TextDisplay(
+                    "### Notification filters\n"
+                    "**Skip low quality games** excludes offers flagged as low quality.\n"
+                    "**Skip DLC for paid games** excludes DLC when its base game is paid.\n"
+                ),
                 discord.ui.ActionRow(LowQualityToggleButton(server), PaidDlcToggleButton(server)),
                 discord.ui.Separator(),
                 discord.ui.TextDisplay("### Stores")
@@ -442,4 +452,25 @@ class PaidDlcToggleButton(discord.ui.Button):
         Database.insert_store_notifications([{'server': interaction.guild_id, 'skip_dlc_for_paid': self.skip_dlc_for_paid}])
         self.label = f"Skip DLC for paid base games: {'ON' if self.skip_dlc_for_paid else 'OFF'}"
         self.style = discord.ButtonStyle.green if self.skip_dlc_for_paid else discord.ButtonStyle.gray
+        await interaction.edit_original_response(view=self.view)
+
+
+# MARK: CompactNotificationsButton
+class CompactNotificationsToggleButton(discord.ui.Button):
+    def __init__(self, server):
+        self.compact_notifications = bool(server and server.get('compact_notifications', False))
+        super().__init__(
+            label=f"Compact notifications: {'ON' if self.compact_notifications else 'OFF'}",
+            style=discord.ButtonStyle.green if self.compact_notifications else discord.ButtonStyle.gray,
+        )
+
+    async def callback(self, interaction: discord.Interaction):
+        self.compact_notifications = not self.compact_notifications
+        await interaction.response.defer()
+        Database.insert_store_notifications([{
+            'server': interaction.guild_id,
+            'compact_notifications': self.compact_notifications,
+        }])
+        self.label = f"Compact notifications: {'ON' if self.compact_notifications else 'OFF'}"
+        self.style = discord.ButtonStyle.green if self.compact_notifications else discord.ButtonStyle.gray
         await interaction.edit_original_response(view=self.view)

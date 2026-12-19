@@ -195,7 +195,14 @@ class MyClient(discord.AutoShardedClient):
                         buffer = BytesIO(image_bytes)
                         file = discord.File(fp=buffer, filename=f'img.{image_type.lower()}')
 
-                    permission_problems = await self.store_messages(store.name, server_id, server.get('channel'), server.get('role'), file)
+                    permission_problems = await self.store_messages(
+                        store.name,
+                        server_id,
+                        server.get('channel'),
+                        server.get('role'),
+                        file,
+                        compact = server.get('compact_notifications', False)
+                    )
                     return NotificationResult(
                         server_id=server_id,
                         sent=permission_problems is None,
@@ -273,7 +280,7 @@ class MyClient(discord.AutoShardedClient):
 
 
     # MARK: store_messages
-    async def store_messages(self, command, server_id: int, channel_id: int, role_id: int | None, file: discord.File | None) -> dict | None:
+    async def store_messages(self, command, server_id: int, channel_id: int, role_id: int | None, file: discord.File | None, compact: bool = False) -> dict | None:
         """Send a store notification or return permission problems.
 
         Parameters
@@ -289,6 +296,8 @@ class MyClient(discord.AutoShardedClient):
         file : discord.File | None
             Optional image file attached to the notification. It may be reused
             by the caller for multiple server sends.
+        compact : bool
+            Whether to display the image as a thumbnail instead of full-size.
 
         Returns
         -------
@@ -320,9 +329,9 @@ class MyClient(discord.AutoShardedClient):
                     if permissions['has_all_permissions']:
 
                         if isinstance(file, discord.File):
-                            embed = message_to_show(store)
+                            embed = message_to_show(store, compact)
                         else:
-                            embed = message_to_show(store, file)
+                            embed = message_to_show(store, file, compact)
                             file = None
 
                         if isinstance(channel, discord.TextChannel):
