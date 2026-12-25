@@ -21,6 +21,7 @@ class Main(Store):
             discord_emoji=os.getenv('DISCORD_STEAM_EMOJI'),
             twitter_notification=True,
             bsky_notification=True,
+            telegram_notification=True,
             service_name='Steam',
             scheduler_time=7200,
             url=('https://store.steampowered.com/search/results/?'

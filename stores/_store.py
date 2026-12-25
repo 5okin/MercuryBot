@@ -37,6 +37,7 @@ class Store:
                 discord_emoji: str | None = None,
                 twitter_notification: bool = False,
                 bsky_notification: bool = False,
+                telegram_notification: bool = False,
                 require_all_deals_new: bool = False
                 ) -> None:
         self.name = name
@@ -57,6 +58,7 @@ class Store:
         self.default_scheduler_time = scheduler_time
         self.twitter_notification = twitter_notification
         self.bsky_notification = bsky_notification
+        self.telegram_notification = telegram_notification
         self.require_all_deals_new = require_all_deals_new
         self._session: aiohttp.ClientSession | None = None
 

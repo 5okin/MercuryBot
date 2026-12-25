@@ -61,7 +61,7 @@ class MyClient():
             bskyUrl = f"https://bsky.app/profile/{environment.BSKY_USER}/post/{post.uri.split('/')[-1]}"
             logger.info("blueSky: /%s", bskyUrl)
             
-            return  (bskyUrl)
+            return (bskyUrl)
 
         except Exception as e:
             logger.error("Failed to create Bluesky post %s", str(e))

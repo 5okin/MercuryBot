@@ -22,6 +22,7 @@ class Main(Store):
         url='https://www.epicgames.com/store/us-US/product/',
         twitter_notification = True,
         bsky_notification = True,
+        telegram_notification = True,
         **kwargs
     ) -> None:
 
@@ -38,6 +39,7 @@ class Main(Store):
             url = url,
             twitter_notification = twitter_notification,
             bsky_notification = bsky_notification,
+            telegram_notification = telegram_notification,
             **kwargs
         )
 

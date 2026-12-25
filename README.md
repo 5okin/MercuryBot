@@ -5,11 +5,13 @@
     <img src="https://img.shields.io/endpoint?url=https://shieldsapi.fly.dev/api/stats/discordusers&style=for-the-badge&logo=discord&logoColor=%235865f2"></a>
   <a href="https://bsky.app/profile/mercurybot.bsky.social">
     <img src="https://img.shields.io/endpoint?url=https://shieldsapi.fly.dev/api/stats/bluesky&style=for-the-badge&logo=bluesky"></a>
+  <a href="https://t.me/mercury_b0t">
+    <img src="https://img.shields.io/endpoint?url=https://shieldsapi.fly.dev/api/stats/telegram&style=for-the-badge&logo=telegram"></a>
 </div>
 
 # MercuryBot
 
-MercuryBot is a Discord and Bluesky bot that monitors multiple platforms for free game promotions and automatically notifies users when new deals become available.
+MercuryBot is a Discord, Bluesky and Telegram bot that monitors multiple platforms for free game promotions and automatically notifies users when new deals become available.
 
 It currently monitors:
 - Epic Games
@@ -26,7 +28,7 @@ Never miss an opportunity to claim free games. Learn more on our [website](https
 <br>
 
 <div align="center">
-    <a href="https://x.com/_MercuryBot_"><img src="https://github.com/user-attachments/assets/e1d13e8e-93fc-49a0-99f1-6f03b74fae59" alt="X Link"></a>
+    <a href="https://t.me/mercury_b0t"><img src="https://github.com/user-attachments/assets/18591862-9f74-41dc-9e55-01e79390d9a9" alt="X Link"></a>
     <a href="https://discord.com/oauth2/authorize?client_id=827564914733350942"><img src="https://github.com/user-attachments/assets/aaf0d3f0-eecc-4e87-9004-11171d68da00" alt="Discord Link"></a>
     <a href="https://bsky.app/profile/mercurybot.bsky.social"><img src="https://github.com/user-attachments/assets/64235e24-fc43-4305-b047-5e392e18c4c6" alt="Bluesky Link"></a>
 </div>
@@ -147,9 +149,10 @@ Clicking the thumbnail opens the full-size image. The `/deals` command continues
 ```text
 📁 MercuryBot/
 │── 📂 clients/
-│ ├── 📜 discord.py     # Discord bot implementation
-│ ├── 📜 bluesky.py     # Bluesky integration
-│ └── 📜 twitter.py     # X integration
+│ ├── 📜 discord/bot.py   # Discord bot implementation
+│ ├── 📜 bluesky/bot.py   # Bluesky integration
+│ ├── 📜 telegram/bot.py  # Telegram integration
+│ └── 📜 twitter/bot.py   # X integration
 │
 │── 📂 stores/
 │ ├── 📜 epic_mobile.py # Epic Games Mobile handler
@@ -254,6 +257,8 @@ The following table describes each variable:
 | `DISCORD_ADMIN_ACC`     | Discord account ID used for administrative notifications.                                      |
 | `BSKY_USER`             | Bluesky account username.                                                                      |
 | `BSKY_PASSWORD`         | Bluesky account password.                                                                      |
+| `TELEGRAM_BOT_TOKEN`    | Optional Telegram bot token created by @BotFather.                                             |
+| `TELEGRAM_CHAT_ID`      | Optional target channel, such as `@yourchannel`.                                               |
 
 ### Debug Mode
 
@@ -261,7 +266,7 @@ When `DEBUG=true`:
 
 * Development logging is enabled.
 * `DISCORD_TOKEN_TEST` is used instead of `DISCORD_TOKEN_LIVE`.
-* Bluesky and X clients are disabled.
+* Bluesky, X, and Telegram posting are disabled.
 * `DISCORD_DEV_GUILD` can be used to synchronize slash commands to a specific development server, reducing command registration delays.
 
 ## Setting Up External Services
@@ -273,6 +278,18 @@ Create a Discord application through the [Discord Developer Portal](https://disc
 ### Get a Bluesky Account
 
 Create a Bluesky account at [bsky.app](https://bsky.app/) and use its credentials for the `BSKY_USER` and `BSKY_PASSWORD` environment variables.
+
+### Set Up Telegram Channel Posting
+
+Telegram posting is optional. It sends the store's generated MP4 video with clickable links for active deals in the caption.
+
+1. In Telegram, open the verified [@BotFather](https://t.me/BotFather) account and send `/newbot`.
+2. Follow the prompts to choose a display name and a unique bot username ending in `bot`.
+3. Copy the bot token BotFather returns. Keep it secret; anyone with it can control the bot.
+4. Create a Telegram channel. For the simplest setup, make it public and choose a channel username.
+5. Open the channel's **Administrators** settings and add your bot as an administrator. Grant **Post Messages** only.
+6. Put the token in `TELEGRAM_BOT_TOKEN` and the channel username in `TELEGRAM_CHAT_ID`, including the `@` (for example, `@my_free_games`).
+7. Set `DEBUG=false` and start MercuryBot. When a supported store has new deals, the bot will post them to that channel.
 
 ### Get X Keys
 

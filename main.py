@@ -12,6 +12,7 @@ from utils import environment
 import clients.discord.bot as discord_module
 import clients.twitter.bot as twitter
 import clients.blueSky.bot as blueSky
+import clients.telegram.bot as telegram_module
 
 from typing import TYPE_CHECKING
 
@@ -51,6 +52,7 @@ Database.initialize(modules)
 Database.connect(environment.DB)
 x = twitter.MyClient()
 bsky = blueSky.MyClient()
+telegram = telegram_module.MyClient()
 
 
 # MARK: Memory logger
@@ -133,6 +135,12 @@ async def send_games_notification(store) -> None:
         bsky_url = bsky.post(store)
         await discord.dm_logs("Bluesky", bsky_url)
         Database.update_social_followers(bsky.get_follower_count())
+
+    # Telegram post
+    if store.telegram_notification and telegram:
+        telegram_result = await telegram.post(store)
+        await discord.dm_logs("Telegram", telegram_result)
+        Database.update_social_followers(await telegram.get_subscriber_count())
 
     log_memory('Before send discord notification')
     await discord.send_notifications(store)

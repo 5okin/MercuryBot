@@ -31,6 +31,8 @@ else:
     X_ACCESS_TOKEN_SECRET = os.getenv('X_ACCESS_TOKEN_SECRET')
     BSKY_USER = os.getenv('BSKY_USER')
     BSKY_PASSWORD = os.getenv('BSKY_PASSWORD')
+    TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN')
+    TELEGRAM_CHAT_ID = os.getenv('TELEGRAM_CHAT_ID')
 
 
 class CustomFormatter(logging.Formatter):
